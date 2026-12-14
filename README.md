@@ -1,5 +1,7 @@
 # opencodev2-todo-plugin
 
+English · [Español](README.es.md)
+
 A compact, collapsible task list for the OpenCode v2 TUI. It mirrors the newest
 `todowrite` call of the current session above the prompt, with **no model-context
 cost**: it is a TUI-only plugin, so it never appends anything to a request.
@@ -65,7 +67,7 @@ The list is a native scroll box, so it needs no keys and no extra bindings:
 
 ## Requirements
 
-- OpenCode `2.4.x` (TUI).
+- OpenCode `2.4` or newer (V2 TUI).
 - Enable the experimental native todo tool in `~/.config/opencode/opencode.json`:
 
   ```json
@@ -79,15 +81,38 @@ The list is a native scroll box, so it needs no keys and no extra bindings:
 
 ## Install
 
-Add the plugin to `~/.config/opencode/cli.json` (CLI/TUI-only plugins live here,
-not in `opencode.json`):
+One command, no files to edit by hand:
+
+```sh
+opencode plugin add opencodev2-todo-plugin
+```
+
+`opencode plugin add` installs the package from npm and registers it in the
+global configuration for you. This is a TUI-only plugin, so it registers in
+`~/.config/opencode/cli.json` and stays active even against a remote server.
+
+A bare name stays pinned to the version it installed. Install a tag or a range
+if you want OpenCode to follow releases on its own:
+
+```sh
+opencode plugin add opencodev2-todo-plugin@latest
+opencode plugin add opencodev2-todo-plugin@^0.1.0
+```
+
+Later, `opencode plugin update` moves it forward and
+`opencode plugin remove opencodev2-todo-plugin` takes it out.
+
+### Manual configuration
+
+If you would rather edit `~/.config/opencode/cli.json` yourself, or need to pass
+options, the entry is the same package name:
 
 ```json
 {
   "plugins": [
     "-opencode.sidebar.todo",
     {
-      "package": "/absolute/path/to/opencodev2-todo-plugin",
+      "package": "opencodev2-todo-plugin",
       "options": {
         "placement": "composer",
         "maxRows": 6
@@ -100,11 +125,22 @@ not in `opencode.json`):
 `-opencode.sidebar.todo` disables the built-in sidebar list so there is only one
 task list. Remove that line if you prefer the native sidebar in addition.
 
-The package must expose `./tui`; this repo's `package.json` already does:
+### Local checkout
+
+To run an unpublished copy, point the same entry at the directory instead:
+
+```json
+{ "plugins": [{ "package": "/absolute/path/to/opencodev2-todo-plugin" }] }
+```
+
+A package must expose `./tui`; this repo's `package.json` already does:
 
 ```json
 { "exports": { "./tui": "./src/tui.tsx" } }
 ```
+
+No build step is required. OpenCode loads the TUI part from source, so the
+published tarball ships `src/` as-is.
 
 ## Options
 
@@ -149,6 +185,20 @@ pnpm install
 pnpm typecheck
 pnpm test
 ```
+
+Release from the repository with pnpm:
+
+```sh
+pnpm typecheck && pnpm test && pnpm publish
+```
+
+`pnpm publish` is the tested path because the repo declares pnpm as its package
+manager. npm publishes the same tarball; it only breaks if a `devEngines` entry
+names a package manager other than the one you publish with.
+
+Whatever you publish must be verified as a package, not as a workspace link.
+`pnpm pack` the tarball, install it through a `cli.json` entry, and open the TUI
+before the release leaves the machine.
 
 ## Limitations
 

@@ -186,7 +186,7 @@ importers:
   .:
     dependencies:
       '@opencode/plugin':
-        specifier: 2.4.3
+        specifier: ^2.4.3
         version: 2.4.3(@opencode/theme@2.4.3(typescript@7.0.2)(web-tree-sitter@0.25.10))(@opentelemetry/semantic-conventions@1.45.0)(@opentui/core@0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10))(@opentui/solid@0.9.9(solid-js@1.9.17)(typescript@7.0.2)(web-tree-sitter@0.25.10))(redis@6.4.0(@opentelemetry/api@1.9.0))(solid-js@1.9.17)
     devDependencies:
       '@opencode/theme':

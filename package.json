@@ -8,6 +8,7 @@
   },
   "files": [
     "src",
+    "tsconfig.json",
     "!src/**/*.test.ts"
   ],
   "scripts": {
@@ -17,20 +18,32 @@
   "keywords": [
     "opencode",
     "opencode-plugin",
+    "opencode-tui",
     "tui",
-    "todo"
+    "todo",
+    "todos"
   ],
   "license": "MIT",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.29.0",
-      "onFail": "download"
-    }
+  "author": "lhdezp (https://github.com/lhdezp)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lhdezp/opencodev2-todo-plugin.git"
+  },
+  "homepage": "https://github.com/lhdezp/opencodev2-todo-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/lhdezp/opencodev2-todo-plugin/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "packageManager": "pnpm@12.29.0",
   "dependencies": {
-    "@opencode/plugin": "2.4.3"
+    "@opencode/plugin": "^2.4.3"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.9.0",
+    "@opentui/solid": ">=0.9.0",
+    "solid-js": ">=1.9.0"
   },
   "devDependencies": {
     "@opencode/theme": "2.4.3",
