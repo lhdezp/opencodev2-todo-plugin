@@ -1,0 +1,43 @@
+{
+  "name": "opencodev2-todo-plugin",
+  "version": "0.1.0",
+  "description": "Compact, collapsible task list for the OpenCode v2 TUI. Renders the latest todowrite call above the prompt with zero model-context cost.",
+  "type": "module",
+  "exports": {
+    "./tui": "./src/tui.tsx"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/todos.test.ts"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tui",
+    "todo"
+  ],
+  "license": "MIT",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0",
+  "dependencies": {
+    "@opencode/plugin": "2.4.3"
+  },
+  "devDependencies": {
+    "@opencode/theme": "2.4.3",
+    "@opentui/core": "0.9.9",
+    "@opentui/solid": "0.9.9",
+    "@types/node": "^26.6.12",
+    "solid-js": "1.9.17",
+    "typescript": "7.0.2"
+  }
+}
