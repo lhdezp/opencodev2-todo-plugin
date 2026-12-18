@@ -1,6 +1,6 @@
 {
   "name": "opencodev2-todo-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Compact, collapsible task list for the OpenCode v2 TUI. Renders the latest todowrite call above the prompt with zero model-context cost.",
   "type": "module",
   "exports": {
