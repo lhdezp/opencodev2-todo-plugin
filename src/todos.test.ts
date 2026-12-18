@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { countTodos, extractTodos, limitTodos, sortTodos } from "./todos.ts"
+import { countTodos, extractTodos, sortTodos } from "./todos.ts"
 
 type AnyMessage = Parameters<typeof extractTodos>[0][number]
 
@@ -82,8 +82,6 @@ test("orders, counts and caps rows", () => {
   ])
   assert.deepEqual(sorted.map((todo) => todo.content), ["now", "later", "done", "gone"])
   assert.deepEqual(countTodos(sorted), { total: 4, pending: 1, in_progress: 1, completed: 1, cancelled: 1 })
-  assert.deepEqual(limitTodos(sorted, 2), { rows: sorted.slice(0, 2), hidden: 2 })
-  assert.deepEqual(limitTodos(sorted, 0).hidden, 0)
 })
 
 test("keeps transcript order within the same status", () => {

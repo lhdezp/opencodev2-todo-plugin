@@ -107,9 +107,3 @@ export function countTodos(todos: readonly Todo[]): TodoCounts {
 export function sortTodos(todos: readonly Todo[]): Todo[] {
   return [...todos].sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status])
 }
-
-/** Caps the rendered rows so an expanded list never fills the screen. A non-positive cap means no cap. */
-export function limitTodos(todos: readonly Todo[], maxRows: number): { rows: Todo[]; hidden: number } {
-  if (maxRows <= 0 || todos.length <= maxRows) return { rows: [...todos], hidden: 0 }
-  return { rows: todos.slice(0, maxRows), hidden: todos.length - maxRows }
-}
